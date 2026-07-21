@@ -13,7 +13,7 @@ BIN_DIR="${KIMICLAUDE_BIN_DIR:-$HOME/.local/bin}"
 mkdir -p "$BIN_DIR"
 
 echo "Installing $CMD_NAME to $BIN_DIR ..."
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" && pwd)"
 if [ -f "$SCRIPT_DIR/$CMD_NAME" ]; then
   cp "$SCRIPT_DIR/$CMD_NAME" "$BIN_DIR/$CMD_NAME"
 elif command -v curl >/dev/null 2>&1; then
