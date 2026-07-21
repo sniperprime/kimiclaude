@@ -15,7 +15,8 @@
 7. [Commands & Subcommands](#7-commands--subcommands)
 8. [Security & Risk Profile](#8-security--risk-profile)
 9. [Troubleshooting](#9-troubleshooting)
-10. [Uninstall](#10-uninstall)
+10. [Official Kimi Documentation & Manual Setup](#10-official-kimi-documentation--manual-setup)
+11. [Uninstall](#11-uninstall)
 
 ---
 
@@ -62,7 +63,7 @@ arguments are forwarded transparently with no additional overhead.
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.sh | bash
 ```
 
 The installer script:
@@ -74,7 +75,7 @@ The installer script:
 ### Windows (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.ps1 | iex
 ```
 
 The installer script:
@@ -254,7 +255,63 @@ reducing the context window size.
 
 ---
 
-## 10. Uninstall
+## 10. Official Kimi Documentation & Manual Setup
+
+`kimiclaude` automates the setup steps Kimi documents for wiring Claude Code
+up to their coding API. If you'd rather skip the wrapper and configure
+things by hand, follow the official walkthrough here:
+
+https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html
+
+### Membership tiers and model availability
+
+Which models — and how much context — you get access to depends on your
+Kimi plan:
+
+| Plan | Available models | Context limit |
+|------|-------------------|----------------|
+| Andante | `kimi-for-coding` | 262,144 |
+| Moderato | `k3` or `kimi-for-coding` | 262,144 |
+| Allegretto+ | `k3`, `kimi-for-coding`, `kimi-for-coding-highspeed` | 1M (K3), 262K (K2.7) |
+
+`kimiclaude` ships with `ANTHROPIC_MODEL` set to `k3` and a 262,144-token
+context window, which works out of the box on any tier. Allegretto+
+subscribers who want the full 1M-token `k3[1m]` model can override
+`ANTHROPIC_MODEL`, `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, and
+`CLAUDE_CODE_MAX_CONTEXT_TOKENS` after `kimiclaude` sets its defaults —
+the official docs above list the exact values to use.
+
+### Confirming you're actually talking to Kimi
+
+Once a session is running, type `/status`. The Base URL field should read
+`https://api.kimi.com/coding/`. If it still points at Anthropic's endpoint,
+the env vars didn't take — check that you launched the session through
+`kimiclaude` and not a plain `claude` in a shell where the variables weren't
+exported.
+
+### Tuning reasoning effort on the fly
+
+The `/effort` slash command lets you change how hard K3 thinks mid-session
+without restarting. Claude Code's effort levels map onto Kimi's K3 levels
+like this:
+
+| Claude Code level | K3 level |
+|--------------------|----------|
+| low | low |
+| medium | high |
+| high | high |
+| xhigh | max |
+| max | max |
+| unset (default) | high |
+
+`kimiclaude` sets `CLAUDE_CODE_EFFORT_LEVEL=high` out of the box, which
+already lands on the mapping's default — you generally only need `/effort`
+to dial it down for cheaper/faster responses or up to `max` for gnarlier
+problems.
+
+---
+
+## 11. Uninstall
 
 ### macOS / Linux
 
@@ -275,4 +332,4 @@ refer to the Anthropic documentation.
 
 ---
 
-*Repository: `github.com/YOUR_USERNAME/kimiclaude` (update this link once published)*
+*Repository: `github.com/sniperprime/kimiclaude` (update this link once published)*

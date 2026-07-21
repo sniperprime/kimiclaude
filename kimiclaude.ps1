@@ -80,12 +80,12 @@ if ($args.Count -ge 1) {
     '^(update|--update|upgrade|--upgrade)$' {
       Write-Host 'Updating kimiclaude to the latest version...'
       try {
-        irm 'https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.ps1' | iex
+        irm 'https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.ps1' | iex
       } catch {
         Write-Host ''
         Write-Host 'Update failed to fetch from raw.githubusercontent.com (it may be rate-limited).'
         Write-Host 'Wait a minute and retry, or install from a local clone:'
-        Write-Host '  git clone --depth 1 https://github.com/YOUR_USERNAME/kimiclaude.git $env:TEMP\kimiclaude'
+        Write-Host '  git clone --depth 1 https://github.com/sniperprime/kimiclaude.git $env:TEMP\kimiclaude'
         Write-Host '  & "$env:TEMP\kimiclaude\install.ps1"'
         exit 1
       }

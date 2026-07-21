@@ -1,10 +1,10 @@
 # kimiclaude installer for Windows (PowerShell).
 # Usage:
-#   irm https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.ps1 | iex
 
 $ErrorActionPreference = 'Stop'
 
-$Repo = 'https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main'
+$Repo = 'https://raw.githubusercontent.com/sniperprime/kimiclaude/main'
 $Dest = Join-Path $env:LOCALAPPDATA 'Programs\kimiclaude'
 
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null

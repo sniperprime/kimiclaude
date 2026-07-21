@@ -11,10 +11,6 @@ you interactively if you haven't included it yet), and from then on just run
 > ([instructions](https://docs.claude.com/en/docs/claude-code)).
 > Get a Kimi API key at [api.kimi.com](https://api.kimi.com).
 
-> **Before publishing this repo:** replace every `YOUR_USERNAME` placeholder
-> in `install.sh`, `install.ps1`, `kimiclaude`, and `kimiclaude.ps1` with your
-> actual GitHub username/repo path, so the install/update URLs resolve.
-
 ## Guides
 
 - [Technical Guide (English)](guide_en.md)
@@ -33,7 +29,7 @@ This project is adapted from
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.sh | bash
 ```
 
 Installs a single `kimiclaude` script into `~/.local/bin`. If that directory
@@ -44,14 +40,14 @@ isn't on your `PATH`, the installer prints the line to add.
 > instead and run the installer locally:
 >
 > ```bash
-> git clone --depth 1 https://github.com/YOUR_USERNAME/kimiclaude.git /tmp/kimiclaude
+> git clone --depth 1 https://github.com/sniperprime/kimiclaude.git /tmp/kimiclaude
 > bash /tmp/kimiclaude/install.sh
 > ```
 
 ### Windows (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.ps1 | iex
 ```
 
 Installs `kimiclaude` into `%LOCALAPPDATA%\Programs\kimiclaude` and adds it
@@ -62,7 +58,7 @@ to your user `PATH`. Open a **new** terminal afterward.
 > instead and run the installer locally:
 >
 > ```powershell
-> git clone --depth 1 https://github.com/YOUR_USERNAME/kimiclaude.git $env:TEMP\kimiclaude
+> git clone --depth 1 https://github.com/sniperprime/kimiclaude.git $env:TEMP\kimiclaude
 > & "$env:TEMP\kimiclaude\install.ps1"
 > ```
 
@@ -147,6 +143,50 @@ long-context agentic calls don't get cut off mid-flight.
 > **Note:** `--dangerously-skip-permissions` lets Claude run tools without
 > per-action approval prompts. Convenient, but it means commands and file
 > edits execute without asking. Use it in a directory you trust.
+
+## Reference: official Kimi documentation
+
+kimiclaude automates the setup described in Kimi's own third-party tools
+guide for Claude Code. If you'd rather configure things by hand instead of
+using this wrapper, follow the steps at:
+
+https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html
+
+### Membership tiers & available models
+
+| Plan | Available models | Context limit |
+| --- | --- | --- |
+| Andante | `kimi-for-coding` | 262,144 |
+| Moderato | `k3` or `kimi-for-coding` | 262,144 |
+| Allegretto+ | `k3`, `kimi-for-coding`, `kimi-for-coding-highspeed` | 1M (K3), 262K (K2.7) |
+
+> kimiclaude defaults `ANTHROPIC_MODEL` to `k3` with a 262,144-token context
+> window. If your plan supports the 1M-token `k3[1m]` model, you can
+> override `ANTHROPIC_MODEL`, `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, and
+> `CLAUDE_CODE_MAX_CONTEXT_TOKENS` yourself after `kimiclaude` sets its
+> defaults — see the official docs above for exact values.
+
+### Verifying the connection
+
+Inside a running Claude Code session, run `/status` — the Base URL shown
+should read `https://api.kimi.com/coding/`.
+
+### Adjusting reasoning effort mid-session
+
+Use `/effort` inside a session to change how hard K3 thinks. Claude Code's
+effort levels map to Kimi's K3 levels as follows:
+
+| Claude Code level | K3 level |
+| --- | --- |
+| low | low |
+| medium | high |
+| high | high |
+| xhigh | max |
+| max | max |
+| (not set / default) | high |
+
+kimiclaude sets `CLAUDE_CODE_EFFORT_LEVEL=high` by default, which matches
+the mapping's default.
 
 ## Uninstall
 

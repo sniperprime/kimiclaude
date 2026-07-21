@@ -15,7 +15,8 @@
 7. [Perintah & Subcommand](#7-perintah--subcommand)
 8. [Keamanan & Risk Profile](#8-keamanan--risk-profile)
 9. [Troubleshooting](#9-troubleshooting)
-10. [Uninstall](#10-uninstall)
+10. [Referensi Resmi Kimi & Setup Manual](#10-referensi-resmi-kimi--setup-manual)
+11. [Uninstall](#11-uninstall)
 
 ---
 
@@ -62,7 +63,7 @@ sehingga semua argumen diteruskan secara transparan tanpa overhead tambahan.
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.sh | bash
 ```
 
 Skrip installer:
@@ -74,7 +75,7 @@ Skrip installer:
 ### Windows (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.ps1 | iex
 ```
 
 Skrip installer:
@@ -255,7 +256,54 @@ status layanan dan coba kurangi ukuran context window.
 
 ---
 
-## 10. Uninstall
+## 10. Referensi Resmi Kimi & Setup Manual
+
+kimiclaude mengotomatisasi setup yang dijelaskan pada dokumentasi resmi Kimi
+untuk third-party tools (Claude Code). Jika Anda ingin melakukan konfigurasi
+secara manual — tanpa memakai wrapper ini — ikuti langkah-langkah pada:
+
+https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html
+
+### Tingkatan Membership & Model yang Tersedia
+
+| Paket | Model Tersedia | Batas Context |
+|-------|-----------------|----------------|
+| Andante | `kimi-for-coding` | 262.144 |
+| Moderato | `k3` atau `kimi-for-coding` | 262.144 |
+| Allegretto+ | `k3`, `kimi-for-coding`, `kimi-for-coding-highspeed` | 1M (K3), 262K (K2.7) |
+
+> kimiclaude secara default menyetel `ANTHROPIC_MODEL` ke `k3` dengan context
+> window 262.144 token. Jika paket Anda mendukung model 1M-token `k3[1m]`,
+> Anda bisa mengubah `ANTHROPIC_MODEL`, `CLAUDE_CODE_AUTO_COMPACT_WINDOW`,
+> dan `CLAUDE_CODE_MAX_CONTEXT_TOKENS` sendiri setelah `kimiclaude`
+> menyetel nilai defaultnya — lihat dokumentasi resmi di atas untuk nilai
+> yang tepat.
+
+### Verifikasi Koneksi
+
+Setelah masuk ke sesi Claude Code, jalankan `/status` — Base URL yang
+ditampilkan seharusnya `https://api.kimi.com/coding/`.
+
+### Mengatur Effort Level di Tengah Sesi
+
+Gunakan `/effort` di dalam sesi untuk mengubah seberapa keras K3 bernalar.
+Effort level Claude Code dipetakan ke level K3 sebagai berikut:
+
+| Level Claude Code | Level K3 |
+|--------------------|----------|
+| low | low |
+| medium | high |
+| high | high |
+| xhigh | max |
+| max | max |
+| (tidak diset / default) | high |
+
+kimiclaude menyetel `CLAUDE_CODE_EFFORT_LEVEL=high` secara default, yang
+sudah sesuai dengan default pada pemetaan di atas.
+
+---
+
+## 11. Uninstall
 
 ### macOS / Linux
 
@@ -276,4 +324,4 @@ lihat dokumentasi Anthropic.
 
 ---
 
-*Repository: `github.com/YOUR_USERNAME/kimiclaude` (perbarui link ini setelah dipublikasikan)*
+*Repository: `github.com/sniperprime/kimiclaude` (perbarui link ini setelah dipublikasikan)*

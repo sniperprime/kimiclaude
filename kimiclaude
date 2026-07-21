@@ -105,11 +105,11 @@ case "${1:-}" in
     ;;
   update|--update|upgrade|--upgrade)
     say "Updating kimiclaude to the latest version..."
-    if ! curl -fsSL "https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.sh" | bash; then
+    if ! curl -fsSL "https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.sh" | bash; then
       say ""
       say "Update failed to fetch from raw.githubusercontent.com (it may be rate-limited)."
       say "Wait a minute and retry, or install from a local clone:"
-      say "  git clone --depth 1 https://github.com/YOUR_USERNAME/kimiclaude.git /tmp/kimiclaude"
+      say "  git clone --depth 1 https://github.com/sniperprime/kimiclaude.git /tmp/kimiclaude"
       say "  bash /tmp/kimiclaude/install.sh"
       exit 1
     fi

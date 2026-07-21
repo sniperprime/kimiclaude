@@ -2,11 +2,11 @@
 #
 # kimiclaude installer.
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/sniperprime/kimiclaude/main/install.sh | bash
 #
 set -euo pipefail
 
-REPO_RAW="https://raw.githubusercontent.com/YOUR_USERNAME/kimiclaude/main"
+REPO_RAW="https://raw.githubusercontent.com/sniperprime/kimiclaude/main"
 CMD_NAME="kimiclaude"
 BIN_DIR="${KIMICLAUDE_BIN_DIR:-$HOME/.local/bin}"
 
